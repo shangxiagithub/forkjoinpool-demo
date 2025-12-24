@@ -1,0 +1,2 @@
+-- 调用forEach的是我们自己创建的pool里面的线程（其是ForkJoinWorkerThread类型的），所以会把切分的任务添加到我们调用线程所在的队列里面，而不是添加到了common线程池里面。
+-- 线程池误用了 task.get()等待获取结果， 结果会白白浪费 ForkJoinPool 的 common pool 里面线程
